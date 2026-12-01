@@ -167,7 +167,8 @@ data "ibm_database" "existing_db_instance" {
 
 module "postgresql_db" {
   count                                 = var.existing_postgresql_instance_crn != null ? 0 : 1
-  source                                = "../.."
+  source                                = "terraform-ibm-modules/icd-postgresql/ibm"
+  version                               = "6.0.0"
   depends_on                            = [time_sleep.wait_for_authorization_policy]
   resource_group_id                     = module.resource_group.resource_group_id
   name                                  = "${local.prefix}${var.name}"
